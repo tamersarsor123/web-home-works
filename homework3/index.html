@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamer Jungle</title>
+
+    <!-- Google Fonts: a playful font for titles and a readable font for text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- External JavaScript (defer = runs after the HTML finished loading) -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ===== Header + navigation ===== -->
+    <header class="site-header">
+        <h1 class="site-title">🌴 Tamer Jungle 🌴</h1>
+        <p class="subtitle">Click an animal or press its key to hear it</p>
+
+        <nav class="main-nav">
+            <a href="#how-to-play">How to play</a>
+            <a href="#animals">The animals</a>
+            <a href="#credits">Credits</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ===== Instructions + controls ===== -->
+        <section id="how-to-play" class="panel">
+            <h2>How to play</h2>
+            <ul class="instructions">
+                <li><strong>Click</strong> on an animal to hear its sound.</li>
+                <li>Or press the <strong>key</strong> shown on the animal (works in Hebrew keyboard too).</li>
+                <li>Jungle music starts when the page loads. You can pause it or change its volume below.</li>
+            </ul>
+
+            <div class="controls">
+                <button id="music-button" class="control-button" type="button">▶ Play music</button>
+
+                <label for="volume" class="volume-label">Music volume</label>
+                <input type="range" id="volume" name="volume" min="0" max="100" value="35">
+
+                <button id="random-button" class="control-button" type="button">🎲 Random animal</button>
+            </div>
+
+            <!-- Messages from JavaScript appear here -->
+            <p id="status" class="status" aria-live="polite">Welcome to the jungle!</p>
+        </section>
+
+        <!-- ===== The animals (8 animals) ===== -->
+        <section id="animals">
+            <h2 class="section-title">The animals</h2>
+
+            <div class="animal-grid">
+
+                <button class="animal" id="lion" type="button">
+                    <img src="images/lion.jpg" alt="A male lion lying in the grass in Namibia">
+                    <span class="animal-name">Lion <span lang="he">אריה</span></span>
+                    <kbd>L</kbd>
+                    <span class="count">Played <span id="count-lion">0</span> times</span>
+                </button>
+
+                <button class="animal" id="tiger" type="button">
+                    <img src="images/tiger.jpg" alt="A female tiger walking toward the camera">
+                    <span class="animal-name">Tiger <span lang="he">נמר</span></span>
+                    <kbd>T</kbd>
+                    <span class="count">Played <span id="count-tiger">0</span> times</span>
+                </button>
+
+                <button class="animal" id="monkey" type="button">
+                    <img src="images/monkey.jpg" alt="A small squirrel monkey sitting on a branch">
+                    <span class="animal-name">Monkey <span lang="he">קוף</span></span>
+                    <kbd>M</kbd>
+                    <span class="count">Played <span id="count-monkey">0</span> times</span>
+                </button>
+
+                <button class="animal" id="giraffe" type="button">
+                    <img src="images/giraffe.jpg" alt="A tall giraffe standing in Mikumi National Park">
+                    <span class="animal-name">Giraffe <span lang="he">ג'ירפה</span></span>
+                    <kbd>G</kbd>
+                    <span class="count">Played <span id="count-giraffe">0</span> times</span>
+                </button>
+
+                <button class="animal" id="elephant" type="button">
+                    <img src="images/elephant.jpg" alt="An African bush elephant walking in the savanna">
+                    <span class="animal-name">Elephant <span lang="he">פיל</span></span>
+                    <kbd>E</kbd>
+                    <span class="count">Played <span id="count-elephant">0</span> times</span>
+                </button>
+
+                <button class="animal" id="dolphin" type="button">
+                    <img src="images/dolphin.jpg" alt="A bottlenose dolphin jumping out of the water">
+                    <span class="animal-name">Dolphin <span lang="he">דולפין</span></span>
+                    <kbd>O</kbd>
+                    <span class="count">Played <span id="count-dolphin">0</span> times</span>
+                </button>
+
+                <button class="animal" id="cat" type="button">
+                    <img src="images/cat.jpg" alt="A tabby cat looking at the camera">
+                    <span class="animal-name">Cat <span lang="he">חתול</span></span>
+                    <kbd>C</kbd>
+                    <span class="count">Played <span id="count-cat">0</span> times</span>
+                </button>
+
+                <button class="animal" id="dog" type="button">
+                    <img src="images/dog.jpg" alt="A golden retriever dog">
+                    <span class="animal-name">Dog <span lang="he">כלב</span></span>
+                    <kbd>D</kbd>
+                    <span class="count">Played <span id="count-dog">0</span> times</span>
+                </button>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== Footer + credits for the images and sounds ===== -->
+    <footer id="credits" class="site-footer">
+        <details>
+            <summary>Credits: images and sounds (Wikimedia Commons)</summary>
+
+            <div class="table-wrapper">
+                <table>
+                    <tr>
+                        <th>Animal</th>
+                        <th>Image</th>
+                        <th>Sound</th>
+                    </tr>
+                    <tr>
+                        <td>Lion</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Lion_waiting_in_Namibia.jpg" target="_blank">Kevin Pluck</a>, CC BY 2.0</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Lion_sound_effect.wav" target="_blank">Lion sound effect</a>, CC0</td>
+                    </tr>
+                    <tr>
+                        <td>Tiger</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Walking_tiger_female.jpg" target="_blank">Charles J. Sharp</a>, CC BY-SA 4.0</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:439280_schots_angry-tiger.wav" target="_blank">schots - angry tiger</a>, CC0</td>
+                    </tr>
+                    <tr>
+                        <td>Monkey</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Saimiri_sciureus-1_Luc_Viatour.jpg" target="_blank">Luc Viatour</a>, CC BY-SA 3.0</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Brown_woolly_monkey_alarm_call.wav" target="_blank">Brown woolly monkey alarm call</a>, CC BY-SA 4.0</td>
+                    </tr>
+                    <tr>
+                        <td>Giraffe</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Giraffe_Mikumi_National_Park.jpg" target="_blank">Muhammad Mahdi Karim</a>, GFDL 1.2</td>
+                        <td>Synthesized low hum (giraffes hum at about 92 Hz)</td>
+                    </tr>
+                    <tr>
+                        <td>Elephant</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:African_Bush_Elephant.jpg" target="_blank">Muhammad Mahdi Karim</a>, GFDL 1.2</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Elephant_sound_effect.wav" target="_blank">Elephant sound effect</a>, CC0</td>
+                    </tr>
+                    <tr>
+                        <td>Dolphin</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01.jpg" target="_blank">NASA</a>, Public domain</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:161691_felixblume_dolphin-screaming-underwater-in-caribbean-sea-mexico.wav" target="_blank">felixblume - dolphin underwater</a>, CC0</td>
+                    </tr>
+                    <tr>
+                        <td>Cat</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Cat03.jpg" target="_blank">Fir0002</a>, GFDL 1.2</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav" target="_blank">freemaster2 - Siamese cat meow</a>, CC0</td>
+                    </tr>
+                    <tr>
+                        <td>Dog</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Golde33443.jpg" target="_blank">Golden retriever</a>, CC BY-SA 3.0</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Paisaje_sonoro_de_lluvia_con_ladrido_de_perro_-_3.wav" target="_blank">Dog barking in the rain</a>, CC BY-SA 4.0</td>
+                    </tr>
+                    <tr>
+                        <td>Background</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Roar_of_the_Rainforest.jpg" target="_blank">Sahakul - Roar of the Rainforest</a>, CC BY-SA 4.0</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Sound_of_the_jungle_in_Thailand.flac" target="_blank">Sound of the jungle in Thailand</a> (Amada44), CC BY-SA 3.0</td>
+                    </tr>
+                </table>
+            </div>
+        </details>
+
+        <p class="copyright">© 2026 Tamer Jungle · Client Side homework 3</p>
+    </footer>
+
+</body>
+
+</html>
