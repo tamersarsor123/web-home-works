@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamer Jungle</title>
+
+    <!-- Google Fonts: a playful font for titles and a readable font for text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- External JavaScript (defer = runs after the HTML finished loading) -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ===== Header + navigation ===== -->
+    <header class="site-header">
+        <h1 class="site-title">🌴 Tamer Jungle 🌴</h1>
+        <p class="subtitle">Click an animal or press its key to hear it</p>
+
+        <nav class="main-nav">
+            <a href="#how-to-play">How to play</a>
+            <a href="#animals">The animals</a>
+            <a href="#credits">Credits</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ===== Instructions + controls ===== -->
+        <section id="how-to-play" class="panel">
+            <h2>How to play</h2>
+            <ul class="instructions">
+                <li><strong>Click</strong> on an animal to hear its sound.</li>
+                <li>Or press the <strong>key</strong> shown on the animal (works in Hebrew keyboard too).</li>
+                <li>Jungle music starts when the page loads. You can pause it or change its volume below.</li>
+            </ul>
+
+            <div class="controls">
+                <button id="music-button" class="control-button" type="button">▶ Play music</button>
+
+                <label for="volume" class="volume-label">Music volume</label>
+                <input type="range" id="volume" name="volume" min="0" max="100" value="35">
+
+                <button id="random-button" class="control-button" type="button">🎲 Random animal</button>
+            </div>
+
+            <!-- Messages from JavaScript appear here -->
+            <p id="status" class="status" aria-live="polite">Welcome to the jungle!</p>
+        </section>
+
+        <!-- ===== The animals (8 animals) ===== -->
+        <section id="animals">
+            <h2 class="section-title">The animals</h2>
+
+            <div class="animal-grid">
+
+                <button class="animal" id="lion" type="button">
+                    <img src="images/lion.jpg" alt="A male lion lying in the grass in Namibia">
+                    <span class="animal-name">Lion <span lang="he">אריה</span></span>
+                    <kbd>L</kbd>
+                    <span class="count">Played <span id="count-lion">0</span> times</span>
+                </button>
+
+                <button class="animal" id="tiger" type="button">
+                    <img src="images/tiger.jpg" alt="A female tiger walking toward the camera">
+                    <span class="animal-name">Tiger <span lang="he">נמר</span></span>
+                    <kbd>T</kbd>
+                    <span class="count">Played <span id="count-tiger">0</span> times</span>
+                </button>
+
+                <button class="animal" id="monkey" type="button">
+                    <img src="images/monkey.jpg" alt="A small squirrel monkey sitting on a branch">
+                    <span class="animal-name">Monkey <span lang="he">קוף</span></span>
+                    <kbd>M</kbd>
+                    <span class="count">Played <span id="count-monkey">0</span> times</span>
+                </button>
+
+                <button class="animal" id="giraffe" type="button">
+                    <img src="images/giraffe.jpg" alt="A tall giraffe standing in Mikumi National Park">
+                    <span class="animal-name">Giraffe <span lang="he">ג'ירפה</span></span>
+                    <kbd>G</kbd>
+                    <span class="count">Played <span id="count-giraffe">0</span> times</span>
+                </button>
+
+                <button class="animal" id="elephant" type="button">
+                    <img src="images/elephant.jpg" alt="An African bush elephant walking in the savanna">
+                    <span class="animal-name">Elephant <span lang="he">פיל</span></span>
+                    <kbd>E</kbd>
+                    <span class="count">Played <span id="count-elephant">0</span> times</span>
+                </button>
+
+                <button class="animal" id="dolphin" type="button">
+                    <img src="images/dolphin.jpg" alt="A bottlenose dolphin jumping out of the water">
+                    <span class="animal-name">Dolphin <span lang="he">דולפין</span></span>
+                    <kbd>O</kbd>
+                    <span class="count">Played <span id="count-dolphin">0</span> times</span>
+                </button>
+
+                <button class="animal" id="cat" type="button">
+                    <img src="images/cat.jpg" alt="A tabby cat looking at the camera">
+                    <span class="animal-name">Cat <span lang="he">חתול</span></span>
+                    <kbd>C</kbd>
+                    <span class="count">Played <span id="count-cat">0</span> times</span>
+                </button>
+
+                <button class="animal" id="dog" type="button">
+                    <img src="images/dog.jpg" alt="A golden retriever dog">
+                    <span class="animal-name">Dog <span lang="he">כלב</span></span>
+                    <kbd>D</kbd>
+                    <span class="count">Played <span id="count-dog">0</span> times</span>
+                </button>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== Footer + credits for the images and sounds ===== -->
+    <footer id="credits" class="site-footer">
+        <details>
+            <summary>Credits: images and sounds (Wikimedia Commons)</summary>
+
+            <div class="table-wrapper">
+                <table>
+                    <tr>
+                        <th>Animal</th>
+                        <th>Image</th>
+                        <th>Sound</th>
+                    </tr>
+                    <tr>
+                        <td>Lion</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Lion_waiting_in_Namibia.jpg" target="_blank">Kevin Pluck</a>, CC BY 2.0</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Lion_sound_effect.wav" target="_blank">Lion sound effect</a>, CC0</td>
+                    </tr>
+                    <tr>
+                        <td>Tiger</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Walking_tiger_female.jpg" target="_blank">Charles J. Sharp</a>, CC BY-SA 4.0</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:439280_schots_angry-tiger.wav" target="_blank">schots - angry tiger</a>, CC0</td>
+                    </tr>
+                    <tr>
+                        <td>Monkey</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Saimiri_sciureus-1_Luc_Viatour.jpg" target="_blank">Luc Viatour</a>, CC BY-SA 3.0</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Brown_woolly_monkey_alarm_call.wav" target="_blank">Brown woolly monkey alarm call</a>, CC BY-SA 4.0</td>
+                    </tr>
+                    <tr>
+                        <td>Giraffe</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Giraffe_Mikumi_National_Park.jpg" target="_blank">Muhammad Mahdi Karim</a>, GFDL 1.2</td>
+                        <td>Synthesized low hum (giraffes hum at about 92 Hz)</td>
+                    </tr>
+                    <tr>
+                        <td>Elephant</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:African_Bush_Elephant.jpg" target="_blank">Muhammad Mahdi Karim</a>, GFDL 1.2</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Elephant_sound_effect.wav" target="_blank">Elephant sound effect</a>, CC0</td>
+                    </tr>
+                    <tr>
+                        <td>Dolphin</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01.jpg" target="_blank">NASA</a>, Public domain</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:161691_felixblume_dolphin-screaming-underwater-in-caribbean-sea-mexico.wav" target="_blank">felixblume - dolphin underwater</a>, CC0</td>
+                    </tr>
+                    <tr>
+                        <td>Cat</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Cat03.jpg" target="_blank">Fir0002</a>, GFDL 1.2</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav" target="_blank">freemaster2 - Siamese cat meow</a>, CC0</td>
+                    </tr>
+                    <tr>
+                        <td>Dog</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Golde33443.jpg" target="_blank">Golden retriever</a>, CC BY-SA 3.0</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Paisaje_sonoro_de_lluvia_con_ladrido_de_perro_-_3.wav" target="_blank">Dog barking in the rain</a>, CC BY-SA 4.0</td>
+                    </tr>
+                    <tr>
+                        <td>Background</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Roar_of_the_Rainforest.jpg" target="_blank">Sahakul - Roar of the Rainforest</a>, CC BY-SA 4.0</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Sound_of_the_jungle_in_Thailand.flac" target="_blank">Sound of the jungle in Thailand</a> (Amada44), CC BY-SA 3.0</td>
+                    </tr>
+                </table>
+            </div>
+        </details>
+
+        <p class="copyright">© 2026 Tamer Jungle · Client Side homework 3</p>
+    </footer>
+
+</body>
+
+</html>
+
+/* =========================================================
+   Tamer Jungle - script.js
+   All the functionality of the site: variables, functions and events.
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. Variables and data
+   --------------------------------------------------------- */
+
+// Array of objects - every animal has an id (same as the id in the HTML),
+// a display name, a keyboard key, a sound file and a short text.
+const animals = [
+    { id: "lion",     name: "Lion",     key: "l", sound: "sounds/lion.wav",     says: "ROAAAR!" },
+    { id: "tiger",    name: "Tiger",    key: "t", sound: "sounds/tiger.wav",    says: "Grrrrr!" },
+    { id: "monkey",   name: "Monkey",   key: "m", sound: "sounds/monkey.wav",   says: "Ooh ooh aah aah!" },
+    { id: "giraffe",  name: "Giraffe",  key: "g", sound: "sounds/giraffe.wav",  says: "Hmmmmm... (giraffes hum)" },
+    { id: "elephant", name: "Elephant", key: "e", sound: "sounds/elephant.wav", says: "Pawooo!" },
+    { id: "dolphin",  name: "Dolphin",  key: "o", sound: "sounds/dolphin.wav",  says: "Eee-eee-eee!" },
+    { id: "cat",      name: "Cat",      key: "c", sound: "sounds/cat.wav",      says: "Meow!" },
+    { id: "dog",      name: "Dog",      key: "d", sound: "sounds/dog.wav",      says: "Woof woof!" }
+];
+
+// Object that counts how many times each animal was played: { lion: 0, tiger: 0, ... }
+const playCounts = {};
+for (const animal of animals) {
+    playCounts[animal.id] = 0;
+}
+
+// Background music - an Audio object that repeats forever
+const backgroundMusic = new Audio("sounds/jungle-background.mp3");
+backgroundMusic.loop = true;
+backgroundMusic.volume = 0.35;
+
+// Is the background music playing right now?
+let musicIsOn = false;
+
+// HTML elements we use more than once
+const musicButton = document.getElementById("music-button");
+const volumeSlider = document.getElementById("volume");
+const randomButton = document.getElementById("random-button");
+const statusText = document.getElementById("status");
+
+
+/* ---------------------------------------------------------
+   2. Functions
+   --------------------------------------------------------- */
+
+// Plays the sound of one animal, animates its card and updates the counter
+function playAnimal(animal) {
+    const animalSound = new Audio(animal.sound);
+    animalSound.play();
+
+    animateCard(animal.id);
+
+    playCounts[animal.id]++;
+    document.getElementById("count-" + animal.id).innerHTML = playCounts[animal.id];
+
+    updateStatus("The " + animal.name + " says: " + animal.says);
+}
+
+// Adds the "playing" class (CSS animation) and removes it after half a second
+function animateCard(animalId) {
+    const card = document.getElementById(animalId);
+    card.classList.add("playing");
+    setTimeout(function () {
+        card.classList.remove("playing");
+    }, 500);
+}
+
+// Writes a message in the status paragraph
+function updateStatus(message) {
+    statusText.innerHTML = message;
+}
+
+/* ⭐⭐⭐ Element we did NOT learn in class #1: the array method .find() ⭐⭐⭐
+   .find() goes over the array and returns the FIRST item for which the function
+   returns true. If no item matches, it returns undefined.
+   Here it finds the animal whose key matches the key that was pressed,
+   instead of writing a long switch with a case for every animal.
+
+   (We also use event.code - the physical key on the keyboard, for example "KeyL".
+   This way the L key works even when the keyboard is set to Hebrew,
+   where event.key would be "ך" instead of "l".) */
+function findAnimalByKey(event) {
+    return animals.find(function (animal) {
+        const physicalKey = "Key" + animal.key.toUpperCase();   // "l" -> "KeyL"
+        return event.code === physicalKey || event.key.toLowerCase() === animal.key;
+    });
+}
+
+// Picks a random animal from the array and plays it
+function playRandomAnimal() {
+    const randomIndex = Math.floor(Math.random() * animals.length);
+    playAnimal(animals[randomIndex]);
+}
+
+// Changes the text of the music button according to the music state
+function updateMusicButton() {
+    if (musicIsOn) {
+        musicButton.innerHTML = "⏸ Pause music";
+    } else {
+        musicButton.innerHTML = "▶ Play music";
+    }
+}
+
+/* ⭐⭐⭐ Element we did NOT learn in class #2: Promise - .then() and .catch() ⭐⭐⭐
+   audio.play() does not play immediately - it returns a "Promise":
+   an object that will tell us LATER if the action succeeded or failed.
+   - .then(function)  runs if the music started playing successfully.
+   - .catch(function) runs if the play failed.
+   Browsers (Chrome, Edge, Safari) block sounds that start by themselves when
+   the page loads, until the user clicks or presses a key. With .catch() we
+   know that this happened, show a message, and start the music on the
+   user's first click or key press. */
+function startMusic() {
+    backgroundMusic.play()
+        .then(function () {
+            musicIsOn = true;
+            updateMusicButton();
+            updateStatus("🎵 Welcome to the jungle! The jungle music is playing.");
+        })
+        .catch(function () {
+            musicIsOn = false;
+            updateMusicButton();
+            updateStatus("🔇 The browser blocked the music - click anywhere or press any key to start the jungle sounds.");
+            document.addEventListener("click", startMusicOnFirstAction);
+            document.addEventListener("keydown", startMusicOnFirstAction);
+        });
+}
+
+// Runs one time, on the first click or key press after autoplay was blocked
+function startMusicOnFirstAction() {
+    document.removeEventListener("click", startMusicOnFirstAction);
+    document.removeEventListener("keydown", startMusicOnFirstAction);
+
+    // if the user already turned the music on with the button - do nothing
+    if (!musicIsOn) {
+        startMusic();
+    }
+}
+
+// Play / pause button for the background music
+function toggleMusic() {
+    if (musicIsOn) {
+        backgroundMusic.pause();
+        musicIsOn = false;
+        updateMusicButton();
+        updateStatus("Music paused. The animals are still here!");
+    } else {
+        startMusic();
+    }
+}
+
+
+/* ---------------------------------------------------------
+   3. Events (eventListeners)
+   --------------------------------------------------------- */
+
+// Mouse click on every animal card - a loop over the animals array
+for (const animal of animals) {
+    document.getElementById(animal.id).addEventListener("click", function () {
+        playAnimal(animal);
+    });
+}
+
+// Keyboard - listening on the whole document
+document.addEventListener("keydown", function (event) {
+    // holding a key down repeats the event - play only once
+    if (event.repeat) {
+        return;
+    }
+
+    // shortcuts like Ctrl+C (copy) should not play the cat
+    if (event.ctrlKey || event.metaKey || event.altKey) {
+        return;
+    }
+
+    // Enter / Space on a focused card already "click" it - don't play twice
+    if (event.key === "Enter" || event.key === " ") {
+        return;
+    }
+
+    const animal = findAnimalByKey(event);
+    if (animal !== undefined) {
+        playAnimal(animal);
+    }
+});
+
+// Background music controls
+musicButton.addEventListener("click", toggleMusic);
+
+volumeSlider.addEventListener("input", function () {
+    backgroundMusic.volume = volumeSlider.value / 100;   // slider 0-100 -> volume 0-1
+});
+
+randomButton.addEventListener("click", playRandomAnimal);
+
+// When the page finished loading - start the jungle music
+window.addEventListener("load", startMusic);
+
+/* =========================================================
+   Tamer Jungle - style.css
+   ========================================================= */
+
+/* ----- CSS variables: one place for all the jungle colors ----- */
+:root {
+    --jungle-dark: #0f2a1d;
+    --jungle-mid: #1e4d2b;
+    --leaf-green: #4caf50;
+    --lime: #c6f36b;
+    --banana: #ffd54f;
+    --bark: #6d4c41;
+    --text-light: #f1f8e9;
+    --card-bg: #fffdf5;
+    --card-text: #2e3b2f;
+    --radius: 18px;
+    --spacing: 16px;
+}
+
+/* ----- Reset + base ----- */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Nunito", Arial, sans-serif;
+    color: var(--text-light);
+    line-height: 1.6;
+    /* jungle photo in the background, with a dark green layer on top
+       so the text stays easy to read */
+    background-color: var(--jungle-dark);
+    background-image:
+        linear-gradient(180deg, rgba(15, 42, 29, 0.55) 0%, rgba(15, 42, 29, 0.85) 100%),
+        url("images/jungle-background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;   /* the photo stays in place while scrolling */
+}
+
+h1,
+h2 {
+    font-family: "Lilita One", "Arial Black", sans-serif;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+a {
+    color: var(--lime);
+}
+
+/* ----- Header (flexbox column) ----- */
+.site-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 40px var(--spacing) 24px;
+    /* "vines" border at the bottom */
+    border-bottom: 6px dashed var(--leaf-green);
+}
+
+.site-title {
+    margin: 0;
+    font-size: 3.5rem;
+    color: var(--banana);
+    text-shadow: 3px 3px 0 var(--bark);
+    animation: swing 4s ease-in-out infinite;
+}
+
+.subtitle {
+    margin: 8px 0 16px;
+    font-size: 1.2rem;
+}
+
+/* navigation with flexbox */
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.main-nav a {
+    padding: 6px 18px;
+    border: 2px solid var(--lime);
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.main-nav a:hover {
+    background-color: var(--lime);
+    color: var(--jungle-dark);
+}
+
+/* ----- Main content ----- */
+main {
+    width: 92%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 0 40px;
+}
+
+.panel {
+    background-color: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);   /* blurs the jungle photo behind the panel */
+    border: 2px solid rgba(198, 243, 107, 0.4);
+    border-radius: var(--radius);
+    padding: 8px 24px 20px;
+    margin-bottom: 32px;
+}
+
+.panel h2,
+.section-title {
+    color: var(--lime);
+    font-size: 2rem;
+}
+
+.instructions li {
+    margin-bottom: 4px;
+}
+
+/* controls row: flexbox that wraps on small screens */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.control-button {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--banana);
+    color: var(--jungle-dark);
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.control-button:hover {
+    background-color: var(--lime);
+    transform: translateY(-2px);
+}
+
+.volume-label {
+    font-weight: 700;
+}
+
+input[type="range"] {
+    accent-color: var(--lime);
+    width: 140px;
+}
+
+.status {
+    margin: 16px 0 0;
+    padding: 10px 14px;
+    border-left: 5px solid var(--banana);
+    background-color: rgba(255, 213, 79, 0.12);
+    border-radius: 6px;
+    font-weight: 700;
+    min-height: 1.6em;
+}
+
+/* ----- Animal cards: CSS Grid ----- */
+.animal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.animal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 0 0 14px;
+    font-family: inherit;
+    color: var(--card-text);
+    background-color: var(--card-bg);
+    border: 4px solid var(--leaf-green);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.animal:hover,
+.animal:focus-visible {
+    transform: translateY(-6px) rotate(-1deg);
+    border-color: var(--banana);
+    box-shadow: 0 14px 26px rgba(0, 0, 0, 0.45);
+    outline: none;
+}
+
+.animal img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+.animal-name {
+    font-family: "Lilita One", "Arial Black", sans-serif;
+    font-size: 1.5rem;
+}
+
+.animal-name span {
+    font-family: "Nunito", Arial, sans-serif;
+    font-size: 1rem;
+    color: var(--bark);
+}
+
+kbd {
+    display: inline-block;
+    min-width: 36px;
+    padding: 2px 10px;
+    font-family: "Lilita One", monospace;
+    font-size: 1.2rem;
+    color: var(--jungle-dark);
+    background-color: var(--lime);
+    border-radius: 8px;
+    border-bottom: 4px solid var(--leaf-green);
+}
+
+.count {
+    font-size: 0.85rem;
+    color: var(--bark);
+}
+
+/* class that JavaScript adds while the animal makes a sound */
+.animal.playing {
+    border-color: var(--banana);
+    animation: roar 0.5s ease-in-out;
+}
+
+/* ----- Footer + credits table ----- */
+.site-footer {
+    text-align: center;
+    padding: 24px var(--spacing) 32px;
+    border-top: 6px dashed var(--leaf-green);
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--lime);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 16px;
+}
+
+table {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(198, 243, 107, 0.3);
+}
+
+th {
+    color: var(--banana);
+}
+
+.copyright {
+    margin-bottom: 0;
+    opacity: 0.8;
+}
+
+/* ----- Animations ----- */
+@keyframes swing {
+    0%,
+    100% {
+        transform: rotate(-2deg);
+    }
+
+    50% {
+        transform: rotate(2deg);
+    }
+}
+
+@keyframes roar {
+    0% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.06) rotate(-3deg);
+    }
+
+    50% {
+        transform: scale(1.06) rotate(3deg);
+    }
+
+    75% {
+        transform: scale(1.04) rotate(-2deg);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ----- Responsive design: media queries ----- */
+
+/* tablets: 2 columns */
+@media (max-width: 900px) {
+    .animal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .site-title {
+        font-size: 2.6rem;
+    }
+}
+
+/* phones: 1 column, controls stacked */
+@media (max-width: 520px) {
+    .animal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .site-title {
+        font-size: 2rem;
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    input[type="range"] {
+        width: 100%;
+    }
+
+    .panel {
+        padding: 8px 16px 16px;
+    }
+}
